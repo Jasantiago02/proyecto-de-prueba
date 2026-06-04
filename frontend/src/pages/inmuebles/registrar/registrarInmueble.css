@@ -1,0 +1,143 @@
+:root {
+    --primary: #00358d;
+    --bg-gray: #faf8ff;
+    --border: #e2e2eb;
+    --text-variant: #434653;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f9f9fc;
+    font-family: 'Lexend', sans-serif; /* Usamos Lexend para ser consistentes */
+}
+
+.sidebar-container {
+    width: 260px; /* Ancho fijo es mejor para sidebars */
+    flex-shrink: 0;
+}
+
+.content {
+    flex-grow: 1; 
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el formulario */
+}
+
+.registration-header {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 2rem;
+}
+
+.registration-header h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 0;
+}
+
+.card-form {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 800px; /* Limita el ancho del formulario */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    background: #f3f3fc;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-body {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-relative {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-relative input {
+    width: 100%;
+}
+
+.full-width { grid-column: span 2; }
+
+input, select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+input:focus { border-color: var(--primary); }
+
+/* Icono de password */
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    cursor: pointer;
+    color: var(--text-variant);
+    font-size: 20px;
+    user-select: none;
+}
+
+/* Botones corregidos */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-discard {
+    background: transparent;
+    border: 1px solid #747684;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-save {
+    background: var(--primary);
+    color: white;
+    padding: 0.7rem 2rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Asegura que el input de número no se vea distinto a los de texto */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Mejora visual para el foco en campos obligatorios */
+input:required:invalid {
+    border-left: 3px solid #ff4d4d;
+}

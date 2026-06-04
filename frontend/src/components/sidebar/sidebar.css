@@ -1,0 +1,60 @@
+aside{
+    background-color: white;
+    width: 260px;
+    height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    border-right: 1px solid #e5e7eb; 
+    left: 0;
+    top: 0;
+}
+
+.title-sidebar{
+    margin-bottom: 2.5rem;
+   
+}
+.title-sidebar h2 {
+    color: #00358d;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0;
+}
+.list{
+    color: #434653;
+    list-style: none; 
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.btn {
+    width: 100%;
+}
+
+.btn a, .btn-logout button{
+    text-decoration: none;
+    color: #434653;
+    font-weight: 500;
+    display: block;
+    padding: 0.75rem 0.1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn a:hover , .btn-logout button:hover {
+    background-color: #f3f4f6;
+    color: #00358d;
+}
+
+.btn.active {
+    background-color: #eef2ff;
+    color: #00358d;
+    font-weight: 700;
+}
+
+main {
+    flex-grow: 1; /* Hace que el contenido principal ocupe el espacio disponible */
+}

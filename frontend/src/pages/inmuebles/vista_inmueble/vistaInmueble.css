@@ -1,0 +1,213 @@
+.layout{
+    display: flex; /* Cambiado de inline-flex a flex */
+    min-height: 100vh;
+    background-color: #f9f9fc;
+    font-family: 'Inter', sans-serif;
+}
+.sidebar{
+    width: 15vw;
+    padding: 0%;
+}
+.content{
+    flex-grow: 1; 
+    padding: 2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+/* Variables de diseño del sistema Azimut */
+:root {
+    --primary: #00358d;
+    --primary-container: #194cb3;
+    --on-primary: #ffffff;
+    --surface: #faf8ff;
+    --surface-lowest: #ffffff;
+    --outline: #747684;
+    --outline-variant: #e2e2eb;
+    --text-main: #1a1b22;
+    --text-variant: #434653;
+    --bg-input: #f3f3fc;
+    --radius-xl: 1rem;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-container {
+    padding: 2.5rem;
+    background-color: var(--surface);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.card-form-user {
+    background: var(--surface-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Encabezado */
+.form-header {
+    margin-bottom: 2.5rem;
+    border-left: 4px solid var(--primary);
+    padding-left: 1.25rem;
+}
+
+.form-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.form-subtitle {
+    color: var(--text-variant);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+/* Grid del Formulario */
+.user-grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* Campos de entrada */
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.input-field label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .material-symbols-outlined {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-variant);
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+.input-wrapper input, 
+.input-wrapper select {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    background-color: var(--bg-input);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-xl);
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-wrapper input:focus, 
+.input-wrapper select:focus {
+    background-color: var(--surface-lowest);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0, 53, 141, 0.08);
+}
+
+/* Estados Especiales */
+.readonly {
+    cursor: not-allowed;
+}
+
+.readonly input {
+    background-color: #f1f1f5;
+    color: #8e919e;
+    border: 1px dashed var(--outline-variant);
+}
+
+/* Botones de Acción */
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--outline-variant);
+}
+
+.btn-cancel {
+    background: transparent;
+    border: none;
+    color: var(--text-variant);
+    font-weight: 600;
+    font-family: 'Lexend', sans-serif;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-cancel:hover {
+    color: var(--text-main);
+    text-decoration: underline;
+}
+
+.btn-submit {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: var(--radius-xl);
+    font-weight: 700;
+    font-family: 'Lexend', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(0, 53, 141, 0.15);
+    transition: var(--transition);
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-container);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(0, 53, 141, 0.2);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .user-grid-form {
+        grid-template-columns: 1fr;
+    }
+    .full-width {
+        grid-column: span 1;
+    }
+    .card-form-user {
+        padding: 1.5rem;
+    }
+    .form-footer {
+        flex-direction: column-reverse;
+        gap: 1rem;
+    }
+    .btn-submit, .btn-cancel {
+        width: 100%;
+    }
+}
