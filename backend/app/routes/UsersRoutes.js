@@ -1,5 +1,5 @@
 import express from 'express';
-import { verifyToken } from '../middleware/authMiddleware.js';
+import { verifyToken, verifyAdmmin } from '../middleware/authMiddleware.js';
 import {registerUser, 
         getAllusers, 
         getUserItem, 
@@ -9,13 +9,13 @@ import {registerUser,
         loginUser} from '../controllers/UsersController.js'
 
 const router = express.Router();
-router.post('/register', verifyToken, registerUser); 
+router.post('/register', verifyToken, verifyAdmmin, registerUser); 
 router.post('/login', loginUser);
 //---------------------
-router.get('/',verifyToken, getAllusers);          
+router.get('/',verifyToken, verifyAdmmin, getAllusers);          
 router.get('/:id', verifyToken, getUserItem);       
 router.put('/:id', verifyToken, updateUser);        
-router.delete('/:id', verifyToken, deleteUser);
+router.delete('/:id', verifyToken, verifyAdmmin, deleteUser);
 //----------------------
 router.patch('/:id/password',verifyToken, updatePassword);
 
