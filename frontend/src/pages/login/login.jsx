@@ -56,8 +56,12 @@ export const Login = () => {
                 
                 const payload = parseJwt(result.token);
                 console.log("Token decodificado:", payload);
+                if (payload && payload.privilege === "administrador") {
+                    window.location.href='/userlist';
+                }
                 window.location.href='/inmueblelist';
-                // Aquí podrías redirigir al usuario, ej: window.location.href = "/dashboard";
+                console.log(payload.privilege);
+              
             } else {
                 console.error("No se recibió un token válido:", result);
             }
@@ -74,7 +78,7 @@ export const Login = () => {
         </div>
       <div className="login-card">
         <h2 className="login-title">Iniciar sesión</h2>
-        <p className="text-center">Accede a tu panel de evaluación scout</p>
+        <p className="text-center">Accede a tu panel de venta inmobiliaria</p>
         <form className="login-form" onSubmit={handleLogin}>
           <div className="form-group">
             <label>Correo electrónico *</label>
