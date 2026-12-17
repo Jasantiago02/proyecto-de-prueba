@@ -55,6 +55,7 @@ async function inicializarBaseDeDatos() {
     name: 'Usuario Prueba',
     email: 'juan@gmail.com',
     password: hashedPassword,
+    privilege: 'administrador',
     IsActive: true
   });
   console.log('Usuario de prueba creado:juan@gmail.com / 123456789');
