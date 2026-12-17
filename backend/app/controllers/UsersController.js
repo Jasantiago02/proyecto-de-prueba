@@ -163,7 +163,8 @@ export const loginUser = async (req, res) => {
         
         const token = jsonwebtoken.sign({
             id: user.id,
-            email: user.email
+            email: user.email,
+            privilege: user.privilege
         }, process.env.JWT_SECRET, { expiresIn: '1h' }
     );
 
