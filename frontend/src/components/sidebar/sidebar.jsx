@@ -6,6 +6,7 @@ export const Sidebar = () =>{
         localStorage.removeItem('token');
         window.location.href= '/';
     }
+    
     return( 
         <aside>
             <header className="title-sidebar">
