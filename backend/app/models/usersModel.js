@@ -19,6 +19,11 @@ const User = sequelize.define('User',{
         type: DataTypes.STRING,
         allowNull: false
     },
+    privilege:{
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: 'Vendedor'
+    },
     IsActive:{
         type: DataTypes.BOOLEAN,
         defaultValue: true
