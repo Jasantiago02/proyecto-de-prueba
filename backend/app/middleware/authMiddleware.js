@@ -22,3 +22,10 @@ export const  verifyToken = (req, res, next)=>{
         });
     }
 }
+
+export const verifyAdmmin = (req, res, next) =>{
+    if(req.user.privilege !== 'administrador'){
+        return res.status(403).json({message:'Acceso denegado. Se requieren privilegios'});
+    }
+    next();
+}
